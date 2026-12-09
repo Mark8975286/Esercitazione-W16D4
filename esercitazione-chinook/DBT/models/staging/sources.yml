@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: chinook
+    description: "Dati grezzi del negozio di musica Chinook, caricati dai file CSV"
+    tables:
+      - name: Invoice
+      - name: InvoiceLine
+      - name: Track

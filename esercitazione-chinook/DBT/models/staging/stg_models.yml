@@ -1,0 +1,70 @@
+version: 2
+
+# Questo file descrive i modelli di staging e definisce i test generici.
+# Un test cerca righe "sbagliate": se ne trova 0 è superato, altrimenti fallisce.
+
+models:
+  # Modello: righe di vendita (tabella dei fatti)
+  - name: stg_invoice_line
+    description: "Righe di vendita: ogni riga corrisponde a un brano venduto all'interno di una fattura"
+    columns:
+      - name: invoice_line_id
+        description: "Chiave primaria della riga di vendita"
+        tests:
+          # Test: l'ID non deve ripetersi (nessuna riga duplicata)
+          - unique
+          # Test: l'ID non deve essere vuoto
+          - not_null
+      - name: invoice_id
+        description: "Fattura a cui appartiene la riga (chiave esterna verso stg_invoice)"
+        tests:
+          - not_null
+          # Test di integrità: ogni riga di vendita deve appartenere
+          # a una fattura esistente (nessuna riga "orfana")
+          - relationships:
+              to: ref('stg_invoice')
+              field: invoice_id
+      - name: track_id
+        description: "Brano venduto (chiave esterna verso stg_track)"
+      - name: unit_price
+        description: "Prezzo effettivamente pagato per il brano al momento della vendita"
+      - name: quantity
+        description: "Quantità venduta; nel dataset vale sempre 1"
+
+  # Modello: testata delle fatture
+  - name: stg_invoice
+    description: "Testata delle fatture: una riga per ogni acquisto di un cliente"
+    columns:
+      - name: invoice_id
+        description: "Chiave primaria della fattura"
+        tests:
+          # Test: ogni fattura compare una sola volta e ha sempre un ID
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Cliente che ha effettuato l'acquisto"
+      - name: invoice_date
+        description: "Data della fattura (convertita da data/ora a data, l'orario era sempre 00:00)"
+
+  # Modello: catalogo dei brani
+  - name: stg_track
+    description: "Catalogo dei brani in vendita"
+    columns:
+      - name: track_id
+        description: "Chiave primaria del brano"
+        tests:
+          # Test: ogni brano compare una sola volta e ha sempre un ID
+          - unique
+          - not_null
+      - name: track_name
+        description: "Titolo del brano"
+      - name: album_id
+        description: "Album di appartenenza"
+      - name: genre_id
+        description: "Genere musicale"
+      - name: media_type_id
+        description: "Formato del file audio"
+      - name: milliseconds
+        description: "Durata del brano in millisecondi"
+      - name: list_price
+        description: "Prezzo di listino del brano (diverso dal prezzo pagato in stg_invoice_line)"
