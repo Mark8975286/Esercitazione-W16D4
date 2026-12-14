@@ -2,7 +2,6 @@
 -- Staging della tabella Track: catalogo dei brani
 -- Bytes escluso: dimensione del file, non utile all'analisi
 -- Composer escluso: non richiesto dall'analisi e vuoto in circa un terzo dei brani
-
 select
     TrackId                            as track_id,
     Name                               as track_name,
