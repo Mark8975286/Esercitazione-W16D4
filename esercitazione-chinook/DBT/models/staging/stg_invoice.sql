@@ -1,4 +1,3 @@
-
 -- stg_invoice.sql
 -- Staging della tabella Invoice: testata delle fatture
 -- Colonne Billing escluse: duplicano l'indirizzo presente in Customer
