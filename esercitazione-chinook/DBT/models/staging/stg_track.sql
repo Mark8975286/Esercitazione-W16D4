@@ -1,4 +1,3 @@
-sql
 -- stg_track.sql
 -- Staging della tabella Track: catalogo dei brani
 -- Bytes escluso: dimensione del file, non utile all'analisi
